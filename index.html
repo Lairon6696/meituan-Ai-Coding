@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>大学城美食地图</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="meituan-header">
+        <button class="back-btn">&lt;</button>
+        <div class="header-center">
+            <div class="search-box">
+                <span class="search-tag">美食</span>
+                <input type="text" placeholder="输入地点搜周边" readonly>
+            </div>
+        </div>
+        <button class="close-btn">&times;</button>
+    </header>
+
+    <div class="category-tabs">
+        <span class="tab active" data-filter="all">全部</span>
+        <span class="tab" data-filter="nearby">📍 附近</span>
+        <span class="tab" data-filter="high-rating">⭐ 高分餐厅</span>
+        <span class="tab" data-filter="cuisine-fastfood">🍔 快餐</span>
+        <span class="tab" data-filter="cuisine-hotpot">🍲 火锅</span>
+        <span class="tab" data-filter="cuisine-chinese">🥢 中餐</span>
+        <span class="tab" data-filter="cuisine-japanese">🍣 日料</span>
+    </div>
+
+    <div id="map" class="meituan-map"></div>
+
+    <div class="map-controls">
+        <button class="control-btn ai-recommend-btn-large" id="aiRecommendBtn">
+            <span class="ai-icon-large">🎲</span>
+        </button>
+        <button class="control-btn layers-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+            </svg>
+        </button>
+        <button class="control-btn location-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <span class="nav-icon">🍽️</span>
+            <span class="nav-text">美食</span>
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">☕</span>
+            <span class="nav-text">饮品</span>
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-text">超市</span>
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">💊</span>
+            <span class="nav-text">药店</span>
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">书店</span>
+        </div>
+    </div>
+
+    <div class="restaurant-list-container">
+        <div class="restaurant-list" id="restaurantList"></div>
+    </div>
+
+    <div id="restaurantModal" class="meituan-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="recommendModal" class="meituan-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content recommend-modal">
+            <div id="recommendBody"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
